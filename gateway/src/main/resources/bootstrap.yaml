@@ -12,6 +12,43 @@ spring:
       config:
         server-addr: 192.168.139.128:8848
         file-extension: yaml
+    gateway:
+      routes:
+        # 用户服务路由
+        - id: user-service
+          uri: lb://user
+          predicates:
+            - Path=/user/**
+          filters:
+            - StripPrefix=0
+        # 歌曲服务路由
+        - id: song-service
+          uri: lb://song
+          predicates:
+            - Path=/song/**
+          filters:
+            - StripPrefix=0
+        # 搜索服务路由
+        - id: search-service
+          uri: lb://search
+          predicates:
+            - Path=/search/**
+          filters:
+            - StripPrefix=0
+      # 跨域配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration

@@ -8,3 +8,6 @@ spring:
       config:
         server-addr: 192.168.139.128:8848
         file-extension: yaml
+    alibaba:
+      seata:
+        tx-service-group: my_test_tx_group
